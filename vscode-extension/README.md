@@ -44,3 +44,4 @@ python vscode-extension/build.py --vsix
 Bei Installation aus einem lokalen Ordner installierst du für ein Update den neuen Versionsordner. Deaktiviere oder entferne den bisherigen Eintrag unter **Plugins**, falls VS Code beide Quellen separat aufführt. Für ein Rollback nutze das archivierte ZIP der gewünschten Version.
 
 [VS-Code-Dokumentation zu Agent-Plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
+
