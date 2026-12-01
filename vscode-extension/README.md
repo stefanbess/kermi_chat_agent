@@ -5,7 +5,7 @@ Das Agent-Plugin enthält den **Kermi Chat Agent**, fünf Spezialisten, sieben S
 ## Als VS-Code-Erweiterung installieren
 
 1. Öffne in VS Code **Erweiterungen** mit `Strg+Umschalt+X`.
-2. Wähle im Menü **…** den Eintrag **Aus VSIX installieren…** und öffne `kermi-vue-copilot-<Version>.vsix`.
+2. Wähle im Menü **…** den Eintrag **Aus VSIX installieren…** und öffne `vscode-extension/dist/kermi-vue-copilot-<Version>.vsix`.
 3. Starte einen neuen Copilot-Chat und wähle **Kermi Chat Agent**. Die Erweiterung setzt VS Code ab Version 1.148 voraus.
 
 Für ein Update installierst du die neuere VSIX-Datei. Die Erweiterungs-ID `kermi.kermi-vue-copilot` bleibt dabei gleich. Wenn du zuvor das Agent-Plugin installiert hast, deaktiviere es, damit Agenten und Skills nur einmal bereitgestellt werden.
@@ -18,28 +18,28 @@ Für ein Update installierst du die neuere VSIX-Datei. Die Erweiterungs-ID `kerm
 
 Reagiert VS Code nicht auf den Plugin-Befehl, prüfe die Einstellung `chat.plugins.enabled` und verwende eine aktuelle VS-Code-Version mit GitHub Copilot.
 
-Im Quellrepository lädt Copilot die Agenten und Skills bereits aus `.github`. Prüfe die Plugin-Installation in einem anderen Vue-Workspace, damit du die paketierten Einträge eindeutig erkennst. Die mitgelieferte `copilot-instructions.md` liegt als Referenz im Paket. Für automatisch geladene Repository-Anweisungen führe die gewünschten Regeln mit der `.github/copilot-instructions.md` des Zielprojekts zusammen.
+Im Quellordner lädt Copilot die Agenten und Skills bereits aus `.github`. Prüfe die Plugin-Installation in einem anderen Vue-Workspace, damit du die paketierten Einträge eindeutig erkennst. Die mitgelieferte `copilot-instructions.md` liegt als Referenz im Paket. Für automatisch geladene Repository-Anweisungen führe die gewünschten Regeln mit der `.github/copilot-instructions.md` des Zielprojekts zusammen.
 
 ## Bauen und versionieren
 
-Voraussetzung für den Build ist Python 3. Führe im Stammordner des Quellrepositorys aus:
+Voraussetzung für den Build ist Python 3. Führe im Ordner `Kermi Chat Agent` aus:
 
 ```powershell
-python .github/copilot/plugin/build.py
+python vscode-extension/build.py
 ```
 
-Der Build übernimmt die aktuellen Agenten, vollständigen Skill-Ordner und Vorlagen aus `.github`. Unter `.github/copilot/plugin/dist` entstehen der installierbare Ordner und eine gleichnamige ZIP-Datei zur Weitergabe.
+Der Build übernimmt die aktuellen Agenten, vollständigen Skill-Ordner und Vorlagen aus `.github`. Unter `vscode-extension/dist` entstehen der installierbare Ordner und eine gleichnamige ZIP-Datei zur Weitergabe.
 
 Mit Node.js und npm kannst du aus denselben Quellen eine VS-Code-Erweiterung bauen. Die VSIX-Datei landet ebenfalls in `dist`.
 
 ```powershell
-python .github/copilot/plugin/build.py --vsix
+python vscode-extension/build.py --vsix
 ```
 
 1. Pflege Agenten, Skills und Vorlagen in den Quelldateien.
 2. Setze die Version in `plugin.json` nach Semantic Versioning. Erhöhe **PATCH** für Korrekturen, **MINOR** für kompatible Ergänzungen oder **MAJOR** für Änderungen, die bestehende Arbeitsabläufe oder Aufrufe brechen.
 3. Ergänze in `CHANGELOG.md` eine Überschrift wie `## 1.0.1` mit den Änderungen und führe den Build aus. Jede Version erhält einen eigenen Ordner und ein eigenes Archiv.
-4. Committe die Quellen und die Versionsänderung. Du kannst den Commit mit einem Git-Tag wie `kermi-vue-copilot-v1.0.1` markieren und die VSIX- oder ZIP-Datei dem Release anhängen.
+4. Archiviere die VSIX- oder ZIP-Datei. Falls du den Ordner mit Git versionierst, kannst du den Release-Commit mit einem Tag wie `kermi-vue-copilot-v1.0.2` markieren.
 
 Bei Installation aus einem lokalen Ordner installierst du für ein Update den neuen Versionsordner. Deaktiviere oder entferne den bisherigen Eintrag unter **Plugins**, falls VS Code beide Quellen separat aufführt. Für ein Rollback nutze das archivierte ZIP der gewünschten Version.
 
